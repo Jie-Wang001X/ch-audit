@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use ch-audit in your research, please cite it using this metadata."
+title: "ch-audit: Empirical Power Atlas, Null Benchmarks, and Design Rules for Paired Single-Cell Clonal Hematopoiesis Cohorts"
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: Wang
+    given-names: Jie
+    email: JieW629@163.com
+    affiliation: "The First Affiliated Hospital of Xinjiang Medical University"
+  - family-names: Li
+    given-names: Xiaoyu
+    affiliation: "Xinjiang Medical University"
+  - family-names: Wang
+    given-names: Siying
+    affiliation: "Xinjiang Medical University"
+  - family-names: Du
+    given-names: Hong
+  - family-names: Jia
+    given-names: Zhengyi
+  - family-names: Yu
+    given-names: Lan
+  - family-names: He
+    given-names: Hongru
+  - family-names: Xu
+    given-names: Qiuyuan
+  - family-names: Wu
+    given-names: Yun
+    email: wuyun8009@163.com
+    affiliation: "The First Affiliated Hospital of Xinjiang Medical University"
+  - family-names: Hao
+    given-names: Jianping
+    email: 13579876416@163.com
+    affiliation: "The First Affiliated Hospital of Xinjiang Medical University"
+keywords:
+  - clonal hematopoiesis
+  - single-cell RNA-seq
+  - pseudoreplication
+  - power analysis
+  - sign-flip permutation
+  - donor-level inference

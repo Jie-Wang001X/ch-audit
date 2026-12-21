@@ -1,0 +1,19 @@
+{
+  "title": "ch-audit: Donor-Level Null Benchmarking and Power Design Toolkit for Paired Single-Cell Clonal Hematopoiesis Cohorts",
+  "upload_type": "software",
+  "description": "Reusable, unit-tested Python package providing exact donor sign-flip enumeration, pure-zero within-donor cell-label permutation, empirical BH-FDR power atlases, cells-per-donor saturation curves, clone-fraction skew penalties, and library-size skew diagnostics for paired single-cell CH/MDS genotyping datasets.",
+  "license": "MIT",
+  "creators": [
+    {"name": "Wang, Jie", "affiliation": "The First Affiliated Hospital of Xinjiang Medical University"},
+    {"name": "Li, Xiaoyu", "affiliation": "Xinjiang Medical University"},
+    {"name": "Wang, Siying", "affiliation": "Xinjiang Medical University"},
+    {"name": "Du, Hong", "affiliation": "Xinjiang Medical University"},
+    {"name": "Jia, Zhengyi", "affiliation": "Xinjiang Medical University"},
+    {"name": "Yu, Lan", "affiliation": "China Pharmaceutical University"},
+    {"name": "He, Hongru", "affiliation": "Xinjiang Medical University"},
+    {"name": "Xu, Qiuyuan", "affiliation": "Xinjiang Medical University"},
+    {"name": "Wu, Yun", "affiliation": "The First Affiliated Hospital of Xinjiang Medical University"},
+    {"name": "Hao, Jianping", "affiliation": "The First Affiliated Hospital of Xinjiang Medical University"}
+  ],
+  "keywords": ["clonal hematopoiesis", "single-cell RNA-seq", "pseudoreplication", "sign-flip permutation", "power atlas"]
+}

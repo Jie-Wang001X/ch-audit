@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ch-audit"
+version = "0.1.0"
+description = "Donor-level sign-flip, pure-null permutation, and empirical power benchmarking for paired single-cell clonal hematopoiesis cohorts"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "pandas>=1.5", "scipy>=1.9", "statsmodels>=0.13"]
+
+[project.scripts]
+ch-audit = "ch_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
