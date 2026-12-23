@@ -11,7 +11,7 @@ from .core import (
     paired_t_p_vec,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "enumerate_signflips",
     "within_donor_perm_null",

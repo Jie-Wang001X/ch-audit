@@ -40,9 +40,25 @@ class TestChAudit(unittest.TestCase):
 
     def test_power_atlas_monotonic(self):
         sds = np.full(200, 0.5)
-        atlas = empirical_power_atlas(sds, k_grid=(6, 12, 24), delta_grid=(0.2, 0.5))
-        sub = atlas[atlas["delta_log2FC"] == 0.5].sort_values("K")
-        self.assertTrue(sub["power_nom05"].is_monotonic_increasing)
+        atlas = empirical_power_atlas(sds, k_grid=(4, 5, 6, 7, 8, 12, 24), delta_grid=(0.2, 0.5, 0.75, 1.0))
+        for d in (0.5, 0.75, 1.0):
+            sub = atlas[atlas["delta_log2FC"] == d].sort_values("K")
+            self.assertTrue(sub["power_nom05"].is_monotonic_increasing)
+            self.assertTrue(sub["power_BH_FDR05"].is_monotonic_increasing)
+
+    def test_nct_power_large_ncp_regression(self):
+        from ch_audit.core import nct_power
+        from scipy import stats
+        # Regression test for v0.1.0 bug where ncp > 20 returned 1.0 even when t_c >> ncp!
+        pw_low = nct_power(t_c=45.0, df=3, ncp=np.array([25.0]))
+        self.assertLess(pw_low, 0.25)
+        pw_hi = nct_power(t_c=4.0, df=10, ncp=np.array([25.0]))
+        self.assertGreater(pw_hi, 0.999)
+        # Verify close agreement with scipy.stats.nct where scipy is finite
+        for df, tc, nc in [(3, 3.182, 2.5), (5, 2.571, 4.0), (10, 4.2, 6.0)]:
+            ref = float(stats.nct.sf(tc, df, nc) + stats.nct.cdf(-tc, df, nc))
+            got = nct_power(tc, df, np.array([nc]))
+            self.assertAlmostEqual(got, ref, places=4)
 
     def test_tradeoff_and_skew(self):
         m, w = _make_synthetic_cohort(k=6, g=80, n_cells=40, seed=4)
@@ -56,9 +72,10 @@ class TestChAudit(unittest.TestCase):
     def test_check_library_skew_flag(self):
         r_hi = check_library_skew([5e5, 6.9e7, 8e6, 2.8e7], k_donors=4)
         self.assertTrue(r_hi["voom_smallK_risk_flag"])
-        self.assertGreater(r_hi["max_min_ratio"], 100.0)
-        r_lo = check_library_skew([1e7, 1.5e7, 2e7, 1.8e7], k_donors=4)
-        self.assertFalse(r_lo["voom_smallK_risk_flag"])
+        self.assertGreater(r_hi["max_min_ratio"], 80.0)
+        # 27x skew (DNMT3A / SF3B1 range) should NOT false-alarm under calibrated heuristic
+        r_mid = check_library_skew([1e6, 2.7e7, 8e6, 1.5e7], k_donors=6)
+        self.assertFalse(r_mid["voom_smallK_risk_flag"])
 
     def test_signflip_monte_carlo_fallback(self):
         m, w = _make_synthetic_cohort(k=13, g=20, n_cells=15, seed=9)
